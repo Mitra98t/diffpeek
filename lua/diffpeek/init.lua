@@ -48,6 +48,11 @@ local function set_highlights()
   for name, target in pairs(HIGHLIGHTS) do
     vim.api.nvim_set_hl(0, name, { link = target, default = true })
   end
+  -- Lines only on the old side of a split diff: Vim's diff mode paints them as
+  -- DiffAdd (green); they are removed lines. Only the background of DiffDelete,
+  -- so the code keeps its syntax colors (DiffDelete often has a red foreground).
+  local del = vim.api.nvim_get_hl(0, { name = "DiffDelete", link = false })
+  vim.api.nvim_set_hl(0, "DiffPeekRemoved", { bg = del.bg, ctermbg = del.ctermbg, default = true })
 end
 
 ---------------------------------------------------------------------------

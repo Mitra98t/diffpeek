@@ -666,8 +666,11 @@ end
 -- split layout
 ---------------------------------------------------------------------------
 
-local function normal_winopts(winbar)
+-- `side` "a" is the old side: its lines missing on the new side are removed
+-- lines, not added ones (see DiffPeekRemoved).
+local function normal_winopts(winbar, side)
   return {
+    winhighlight = side == "a" and "DiffAdd:DiffPeekRemoved" or "",
     statuscolumn = vim.go.statuscolumn,
     number = true,
     relativenumber = false,
@@ -687,7 +690,7 @@ function View:show_split(e)
   api.nvim_win_set_buf(self.win_b, b)
   for side, win in pairs({ a = self.win_a, b = self.win_b }) do
     win_cmd(win, "diffthis")
-    set_wo(win, normal_winopts(self:winbar(e, side)))
+    set_wo(win, normal_winopts(self:winbar(e, side), side))
   end
   self:attach(a)
   self:attach(b)

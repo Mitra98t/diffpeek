@@ -105,6 +105,10 @@ managers.
   LSP attaches, and hover, go-to-definition and edits work. Sides that only
   exist in git history are read-only copies with syntax highlighting.
   `live_buffers = false` turns this off.
+- **Removed lines are red.** In columns, Vim's diff mode paints the lines that
+  exist only on the old side green, as if they were added. diffpeek paints
+  them with the background of `DiffDelete` instead (`DiffPeekRemoved`, which
+  you can override), keeping their syntax colors.
 - **New files** are shown as plain files in one column, without a wall of
   green. `plain_new_files = false` shows a regular diff instead.
 - **Tree or list.** `gCF` switches the file list between a directory tree and
